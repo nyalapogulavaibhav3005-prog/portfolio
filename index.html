@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d0b" />
+  <meta name="description" content="Sai Vaibhav — Data Science student building practical AI/ML systems, data applications and backend tools." />
+  <title>Sai Vaibhav — Developer Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Sai Vaibhav home"><span class="brand-mark">sv<span>.</span></span><span class="brand-label">/ portfolio</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#about">about</a><a href="#work">experience</a><a href="#projects">projects</a><a href="#skills">stack</a>
+    </nav>
+    <a class="header-link" href="https://www.linkedin.com/in/sai-vaibhav2067/" target="_blank" rel="noreferrer">let's connect <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES <span class="eyebrow-line"></span> HYDERABAD, IN</div>
+        <p class="hero-kicker mono">Hello, world. I'm</p>
+        <h1>Sai<br /><span>Vaibhav</span><span class="cursor">_</span></h1>
+        <p class="hero-description">I build at the intersection of <span>AI/ML</span>, data and software. Interested in turning ideas into useful, well-engineered products.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore projects <span>↓</span></a>
+          <a class="button button-quiet" href="https://github.com/nyalapogulavaibhav3005-prog" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        </div>
+        <div class="hero-meta mono"><span><i></i> B.Tech · Data Science</span><span>BUILDING / LEARNING / ITERATING</span></div>
+      </div>
+
+      <aside class="terminal-card" aria-label="Interactive terminal">
+        <div class="terminal-top"><div class="window-dots"><i></i><i></i><i></i></div><span>vaibhav@portfolio: ~</span><button class="terminal-clear" id="clear-terminal" type="button" aria-label="Clear terminal">↻</button></div>
+        <div class="terminal-body" id="terminal-output" aria-live="polite">
+          <p class="terminal-muted">Welcome to my corner of the internet.</p>
+          <p class="terminal-muted">Type <b>help</b> to see available commands.</p>
+          <p class="terminal-line"><span>visitor@web:~$</span> <b>whoami</b></p>
+          <p class="terminal-result">A developer curious about how things work — from data and models to the systems around them.</p>
+        </div>
+        <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+          <label for="terminal-input"><span>visitor@web:~$</span></label>
+          <input id="terminal-input" name="command" type="text" spellcheck="false" placeholder="try 'projects'..." aria-label="Enter a terminal command" />
+          <button type="submit" aria-label="Run command">↵</button>
+        </form>
+        <div class="terminal-hint mono">TIP: TRY <button type="button" data-command="help">HELP</button> OR <button type="button" data-command="projects">PROJECTS</button></div>
+      </aside>
+      <div class="hero-index mono">01 <span>/</span> INTRODUCTION</div>
+    </section>
+
+    <section class="ticker" aria-label="Areas of interest"><div class="ticker-track mono"><span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>MACHINE LEARNING</span><b>✳</b><span>DATA SYSTEMS</span><b>✳</b><span>BACKEND DEVELOPMENT</span><b>✳</b><span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>MACHINE LEARNING</span><b>✳</b><span>DATA SYSTEMS</span><b>✳</b><span>BACKEND DEVELOPMENT</span><b>✳</b></div></section>
+
+    <section class="content-section section-wrap" id="about">
+      <div class="section-heading"><p class="section-index mono">02 / ABOUT</p><h2>Curiosity, meet<br /><em>engineering.</em></h2></div>
+      <div class="about-content"><p class="about-lead">I'm a Data Science undergraduate who enjoys understanding the mechanics behind intelligent applications — not just using tools, but learning how the pieces fit together.</p><p class="body-copy">My current focus spans machine learning, practical AI applications and backend development. I like working through the full journey: preparing data, building a model or service, connecting the components and making the result usable.</p><div class="about-tags mono"><span>PYTHON</span><span>ML / NLP</span><span>FASTAPI</span><span>SQL</span><span>PROBLEM SOLVING</span></div></div>
+    </section>
+
+    <section class="content-section section-wrap" id="work">
+      <div class="section-heading"><p class="section-index mono">03 / EXPERIENCE</p><h2>Things I've<br /><em>worked on.</em></h2></div>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-date mono">JUL 2026 — PRESENT</div><div class="timeline-main"><div class="timeline-title"><h3>DSA Mentor</h3><span class="company">Smart Interviews</span></div><p>Mentor undergraduate learners through data structures and algorithms practice. Support problem-solving, algorithm implementation, debugging and time/space complexity analysis.</p><div class="mini-tags mono"><span>DSA</span><span>MENTORSHIP</span><span>PROBLEM SOLVING</span></div></div><span class="timeline-arrow">↗</span></article>
+        <article class="timeline-item"><div class="timeline-date mono">MAY 2025</div><div class="timeline-main"><div class="timeline-title"><h3>ML Intern</h3><span class="company">Cantilever Labs</span></div><p>Worked on a regional-language translation solution using Python, machine learning and NLP, contributing to text preprocessing, feature engineering, model evaluation and optimization.</p><div class="mini-tags mono"><span>PYTHON</span><span>NLP</span><span>MACHINE LEARNING</span></div></div><span class="timeline-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="projects">
+      <div class="section-heading"><p class="section-index mono">04 / SELECTED PROJECTS</p><h2>Built to learn.<br /><em>Made to work.</em></h2></div>
+      <div class="project-grid">
+        <article class="project-card project-featured"><div class="project-top mono"><span>01 — AI / RAG</span><span class="project-status"><i></i> IN PROGRESS</span></div><div class="project-visual visual-hyundai"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core">H<span>AI</span></div><div class="visual-label mono">RETRIEVAL // CONTEXT // RESPONSE</div></div><div class="project-info"><div><h3>Hyundai Automotive AI Assistant</h3><p>A document-grounded assistant designed to answer automotive product questions from supplied brochure content. The project explores document ingestion, chunking, embeddings, retrieval and a conversational API.</p></div><div class="project-footer"><div class="mini-tags mono"><span>FASTAPI</span><span>RAG</span><span>SQLALCHEMY</span><span>POSTGRESQL</span></div><span class="project-number mono">01/04</span></div></div></article>
+        <article class="project-card"><div class="project-top mono"><span>02 — DATA / SQL</span><span>ANALYSIS</span></div><div class="project-visual visual-sql"><div class="sql-window mono"><span>SELECT</span> industry,<br />       COUNT(*)<br /><span>FROM</span> layoffs<br /><span>GROUP BY</span> industry;</div><div class="visual-label mono">QUERY · CLEAN · EXPLORE</div></div><div class="project-info"><div><h3>Layoffs — Exploratory Data Analysis</h3><p>Used SQL to clean and explore a layoffs dataset, investigate patterns and summarize findings through analytical queries.</p></div><div class="project-footer"><div class="mini-tags mono"><span>SQL</span><span>DATA CLEANING</span><span>EDA</span></div><span class="project-number mono">02/04</span></div></div></article>
+        <article class="project-card"><div class="project-top mono"><span>03 — BI / VISUALIZATION</span><span>DASHBOARD</span></div><div class="project-visual visual-bi"><div class="chart-bars"><i style="height:34%"></i><i style="height:56%"></i><i style="height:44%"></i><i style="height:78%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:70%"></i></div><div class="visual-label mono">DATA → INSIGHT</div></div><div class="project-info"><div><h3>Data Professionals Survey Dashboard</h3><p>A Power BI dashboard exploring survey responses from data professionals and presenting the results through interactive visual reporting.</p></div><div class="project-footer"><div class="mini-tags mono"><span>POWER BI</span><span>DATA VISUALIZATION</span></div><span class="project-number mono">03/04</span></div></div></article>
+        <article class="project-card"><div class="project-top mono"><span>04 — SPREADSHEET / ANALYSIS</span><span>ANALYSIS</span></div><div class="project-visual visual-excel"><div class="sheet-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="visual-label mono">BIKE SALES · INDIA</div></div><div class="project-info"><div><h3>Bike Sales Analysis — India</h3><p>An Excel-based analysis project focused on organizing sales data and exploring patterns with spreadsheet analysis and reporting.</p></div><div class="project-footer"><div class="mini-tags mono"><span>EXCEL</span><span>DATA ANALYSIS</span></div><span class="project-number mono">04/04</span></div></div></article>
+      </div>
+      <p class="section-footnote mono">MORE EXPERIMENTS AND CODE ON <a href="https://github.com/nyalapogulavaibhav3005-prog" target="_blank" rel="noreferrer">GITHUB ↗</a></p>
+    </section>
+
+    <section class="content-section section-wrap" id="skills">
+      <div class="section-heading"><p class="section-index mono">05 / TOOLKIT</p><h2>Tools I use.<br /><em>Skills I grow.</em></h2></div>
+      <div class="skills-layout"><div class="skills-intro"><p class="about-lead">A practical toolkit, with plenty still to explore.</p><p class="body-copy">I focus on building a strong foundation and applying each tool in projects rather than collecting technologies.</p></div><div class="skill-groups"><div class="skill-group"><span class="skill-label mono">LANGUAGES</span><div class="skill-list"><span>Python</span><span>SQL</span><span>Java</span></div></div><div class="skill-group"><span class="skill-label mono">AI / DATA</span><div class="skill-list"><span>scikit-learn</span><span>Machine Learning</span><span>NLP fundamentals</span><span>Deep Learning fundamentals</span><span>Power BI</span><span>Excel</span></div></div><div class="skill-group"><span class="skill-label mono">BACKEND / TOOLS</span><div class="skill-list"><span>FastAPI</span><span>REST APIs</span><span>Git & GitHub</span><span>PostgreSQL</span></div></div></div></div>
+    </section>
+
+    <section class="education-section section-wrap">
+      <div class="education-label mono">06 / EDUCATION</div><div class="education-main"><h2>Building the<br /><em>foundations.</em></h2><div class="education-detail"><h3>B.Tech — Data Science</h3><p>Geethanjali College of Engineering and Technology</p><span class="mono">UNDERGRADUATE</span></div></div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact"><p class="section-index mono">07 / CONTACT</p><p class="contact-kicker mono">HAVE A PROJECT OR AN OPPORTUNITY?</p><h2>Let's build<br /><em>something useful.</em></h2><div class="contact-bottom"><p>I'm interested in opportunities to learn, contribute and build with thoughtful teams.</p><div class="contact-links"><a href="https://www.linkedin.com/in/sai-vaibhav2067/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/nyalapogulavaibhav3005-prog" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer mono"><a href="#home">SV<span>.</span></a><span>DESIGNED & BUILT WITH CURIOSITY</span><span>© <span id="year"></span> SAI VAIBHAV</span></footer>
+</body>
+</html>
