@@ -86,3 +86,97 @@ clearButton.addEventListener("click", () => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+/* Terminal Rain — native Canvas implementation; no React or third-party dependencies. */
+(() => {
+  const host = document.querySelector("#terminal-rain-root");
+  if (!host) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  host.appendChild(canvas);
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  const glyphs = "01アイウエオカキクケコサシスセソタチツテトABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\*+-=_";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0, height = 0, dpr = 1, streams = [], raf = 0, last = 0;
+
+  const random = (min, max) => min + Math.random() * (max - min);
+  const makeStream = (x, index) => {
+    const depth = 0.35 + Math.random() * 0.65;
+    return {
+      x,
+      y: random(-height, height),
+      speed: random(22, 58) * depth,
+      length: Math.round(random(7, 19) * depth),
+      depth,
+      size: random(11, 15) * depth + 2,
+      phase: index * 0.7,
+      chars: Array.from({ length: 24 }, () => glyphs[Math.floor(Math.random() * glyphs.length)])
+    };
+  };
+
+  function resize() {
+    const rect = host.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.ceil(width / 18);
+    streams = Array.from({ length: count }, (_, i) => makeStream((i + 0.5) * width / count, i));
+    ctx.clearRect(0, 0, width, height);
+  }
+
+  function draw(now) {
+    const dt = last ? Math.min((now - last) / 1000, 0.04) : 0.016;
+    last = now;
+    ctx.clearRect(0, 0, width, height);
+
+    streams.forEach((stream, i) => {
+      if (!reducedMotion) stream.y += stream.speed * dt;
+      const spacing = stream.size * 1.38;
+      if (stream.y - stream.length * spacing > height + 30) {
+        stream.y = random(-height * 0.7, -30);
+        stream.speed = random(22, 58) * stream.depth;
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `${stream.size}px "DM Mono", monospace`;
+      for (let j = stream.length; j >= 0; j--) {
+        const y = stream.y - j * spacing;
+        if (y < -20 || y > height + 20) continue;
+        const charIndex = (Math.floor(now / (180 + i % 5 * 30)) + j + i) % stream.chars.length;
+        if (!reducedMotion && Math.random() < 0.012) {
+          stream.chars[charIndex] = glyphs[Math.floor(Math.random() * glyphs.length)];
+        }
+        const fade = Math.pow(1 - j / (stream.length + 1), 1.7) * stream.depth;
+        if (j === 0) {
+          ctx.fillStyle = `rgba(206,255,216,${0.78 * stream.depth})`;
+          ctx.shadowColor = "rgba(88,200,121,.9)";
+          ctx.shadowBlur = 9 * stream.depth;
+        } else {
+          ctx.fillStyle = `rgba(88,200,121,${0.56 * fade})`;
+          ctx.shadowBlur = 0;
+        }
+        ctx.fillText(stream.chars[charIndex], stream.x, y);
+      }
+    });
+    ctx.shadowBlur = 0;
+    if (!reducedMotion) raf = requestAnimationFrame(draw);
+  }
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  resize();
+  if (reducedMotion) draw(0);
+  else raf = requestAnimationFrame(draw);
+
+  window.addEventListener("pagehide", () => {
+    cancelAnimationFrame(raf);
+    observer.disconnect();
+  }, { once: true });
+})();
