@@ -3,3 +3,11 @@
 .project-link{font:8px var(--mono);color:var(--green);white-space:nowrap;letter-spacing:.05em;transition:color .2s}.project-link:hover{color:#d1ffd8;text-decoration:underline;text-underline-offset:4px}
 
 .visual-datapulse{background:radial-gradient(ellipse at center,#1b3022,#0b120e 78%);flex-direction:column;gap:17px}.agent-flow{display:flex;align-items:center;gap:8px;font-size:8px;color:#a9c2ad}.agent-flow span{padding:7px 8px;border:1px solid rgba(157,242,173,.24);background:rgba(157,242,173,.06)}.agent-flow i{font-style:normal;color:var(--green)}.agent-core{width:58px;height:58px;border:1px solid rgba(157,242,173,.45);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);font:17px var(--mono);box-shadow:0 0 35px rgba(88,200,121,.14)}.agent-core span{font-size:6px;letter-spacing:.08em;color:#a5b4a8}
+
+/* Lightweight, dependency-free Terminal Rain canvas */
+.hero{isolation:isolate}
+.terminal-rain-root{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.58;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 78%,transparent 100%)}
+.terminal-rain-root canvas{display:block;width:100%;height:100%}
+.hero-copy,.terminal-card,.hero-index{position:relative;z-index:1}
+@media(max-width:800px){.terminal-rain-root{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.terminal-rain-root{opacity:.18}}
