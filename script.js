@@ -180,3 +180,29 @@ document.querySelector("#year").textContent = new Date().getFullYear();
     observer.disconnect();
   }, { once: true });
 })();
+
+
+/* Privacy-conscious daily visitor analytics. No IP addresses or fingerprinting are stored. */
+(() => {
+  const endpoint = "/api/track";
+  try {
+    let visitorId = localStorage.getItem("portfolio_visitor_id");
+    if (!visitorId) {
+      visitorId = (crypto.randomUUID ? crypto.randomUUID() : "v-" + Date.now().toString(36) + Math.random().toString(36).slice(2));
+      localStorage.setItem("portfolio_visitor_id", visitorId);
+    }
+    const payload = {
+      visitorId,
+      path: window.location.pathname || "/",
+      referrer: document.referrer ? new URL(document.referrer).hostname : "direct"
+    };
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(() => {});
+  } catch (_) {
+    // Analytics must never interfere with the portfolio experience.
+  }
+})();
